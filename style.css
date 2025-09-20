@@ -1,0 +1,121 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  font-family: Arial, sans-serif;
+  color: yellow;
+}
+
+/* Texto adaptado para 1080x2408 */
+.texto {
+  position: absolute;
+  top: 40px;              /* distancia desde arriba */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;             /* ocupa casi todo el ancho */
+  max-width: 950px;       /* evita que se expanda mucho en pantallas grandes */
+  font-size: 24px;        /* tamaño adecuado para resolución alta */
+  font-weight: bold;
+  color: yellow;
+  text-align: justify;
+  line-height: 1.6;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.4); /* resalta sobre fondo estrellado */
+  border-radius: 15px;
+}
+
+/* Fondo con estrellas */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  opacity: 0.6;
+}
+
+/* Contenedor de flores */
+.flores {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+
+/* Flor */
+.flor {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  opacity: 0;
+  transform: scale(0);
+  animation: florecer 2s ease forwards;
+}
+
+@keyframes florecer {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Pétalos */
+.petalo {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: yellow;
+  border-radius: 50%;
+  top: 10px;
+  left: 10px;
+  transform-origin: center;
+}
+
+/* Distribución circular de pétalos */
+.flor .petalo:nth-child(1) { transform: rotate(0deg) translate(30px); }
+.flor .petalo:nth-child(2) { transform: rotate(60deg) translate(30px); }
+.flor .petalo:nth-child(3) { transform: rotate(120deg) translate(30px); }
+.flor .petalo:nth-child(4) { transform: rotate(180deg) translate(30px); }
+.flor .petalo:nth-child(5) { transform: rotate(240deg) translate(30px); }
+.flor .petalo:nth-child(6) { transform: rotate(300deg) translate(30px); }
+
+/* Centro de la flor */
+.centro {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 30px;
+  height: 30px;
+  background: orange;
+  border-radius: 50%;
+}
+
+/* Meteoritos */
+.meteoro {
+  position: absolute;
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  top: -100px;
+  animation: caer 3s linear infinite;
+  opacity: 0.8;
+}
+
+/* Ajuste de meteoritos según orden en el HTML */
+.meteoro:nth-child(2) { left: 20%; animation-delay: 0s; }
+.meteoro:nth-child(3) { left: 60%; animation-delay: 1s; }
+.meteoro:nth-child(4) { left: 80%; animation-delay: 2s; }
+
+@keyframes caer {
+  0% {
+    transform: translateY(0) rotate(-45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(800px) translateX(-400px) rotate(-45deg);
+    opacity: 0;
+  }
+}
